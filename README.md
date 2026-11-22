@@ -1,6 +1,10 @@
 **Beta Release**
 
 # Tkinter-devtools
+_This app was built by a human. Not by AI_.
+## Install
+
+    pip install tkinter-devtools
 
 ## Browser-like devtools but for Tkinter
 
@@ -16,9 +20,7 @@ Inspired by browser devtools, Tkinter-devtools is a runtime inspector/editor for
 - Add/update/remove widget configuration settings
 - Highlight the currently selected widgets as you navigate
 
-## Install
-
-    pip install tkinter-devtools
+![image of devtools window](tkinter-demo.jpg)
 
 ## Quick Start
 
