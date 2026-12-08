@@ -1,6 +1,6 @@
 [project]
 name = "tkinter-devtools"
-version = "0.0.1-beta1"
+version = "0.0.1-beta1.post1"
 description = "Your Tkinter devtools package"
 readme = "README.md"
 requires-python = ">=3.11.8,!=3.12.0,!=3.12.1"
@@ -11,6 +11,10 @@ authors = [
 dependencies = []
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
+
+[project.urls]
+Source = "https://github.com/chrisdel101/tkinter-devtools"
+
 [build-system]
 requires = ["setuptools", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
