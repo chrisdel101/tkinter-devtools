@@ -59,33 +59,33 @@ class DevtoolsWindow(tk.Toplevel):
         # run runtime checks of tcl bridge
         not self.devtools_options["skip_runtime_checks"] and TclRunTimeUtility.runtime_checks(master)
         # add styles for window size
-        window_geometry = self._build_window_geometry(**self.devtools_options)
+        window_geometry = self._build_window_geometry(**self._devtools_options)
         # set logging level
-        LoggingUtils.set_logging_level(self.devtools_options["logging_level"])
-        self.title(self.devtools_options["devtools_title"])
+        LoggingUtils.set_logging_level(self._devtools_options["logging_level"])
+        self.title(self._devtools_options["devtools_title"])
         self.master = master
         # apply app styles
         self.style = Style(master=master)
-        # kept so every shortcut open builds the panes from the caller's options
-        self._map_panes()
+        # hidden start leaves the panes unbuilt - the shortcut builds them on open
+        not self._devtools_options["hide_devtools"] and self._map_window_panes()
         # Deactivate tracks when focus is lost - focus out USELESS in tk
         self.bind("<Deactivate>", self.on_focus_out)
         self.bind("<FocusIn>", self.on_focus_in)
         self.wm_geometry(window_geometry)
-        # shortcut works from the app window and from the devtools window
+        # bind show/hide shortcut
         master.winfo_toplevel().bind(DEVTOOLS_TOGGLE_SHORTCUT, self.toggle_window, add=True)
         self.bind(DEVTOOLS_TOGGLE_SHORTCUT, self.toggle_window)
-        # start hidden when the caller asks for it - same wipe as pressing the shortcut
-        self.devtools_options["hide_devtools"] and self.toggle_window()
+        # start hidden when the caller asks for it
+        self._devtools_options["hide_devtools"] and self.withdraw()
 
     # builds a new store, tree and listbox so every open starts clean from the app as it is now
     @class_fn_try_except_catcher
-    def _map_panes(self):
+    def _map_window_panes(self):
         self._observable = Observable()
         # load the store
         self._store = Store(
             observable=self._observable,
-            **self.devtools_options)
+            **self._devtools_options)
 
         self.left_window = LeftWindowFrame(
             master=self.master,
@@ -105,8 +105,8 @@ class DevtoolsWindow(tk.Toplevel):
     # shortcut open maps the panes and shows the window, close destroys like app never ran
     @class_fn_try_except_catcher
     def toggle_window(self, _=None):
-        if self.state() == "withdrawn":
-            self._map_panes()
+        if self._devtools_options["hide_devtools"]:
+            self._map_window_panes()
             self.deiconify()
         else:
             # destroying the tree runs its cleanup - the border and devtools handlers come off the app
@@ -115,6 +115,7 @@ class DevtoolsWindow(tk.Toplevel):
             self.withdraw()
             # hiding leaves no active window, so the next F12 goes nowhere - make the app window active
             self.master.winfo_toplevel().focus_force()
+        self.devtools_options["hide_devtools"] = not self.devtools_options["hide_devtools"]
 
     # builds the wm_geometry string from the merged options so the window opens at the set size and position
     @staticmethod
