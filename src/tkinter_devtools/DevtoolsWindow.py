@@ -46,9 +46,9 @@ class DevtoolsWindow(tk.Toplevel):
             **kwargs: Unpack[DevtoolsWindowKwargs]
         ):
         # caller values override the defaults
-        self.devtools_options: DevtoolsWindowKwargs = {**DEVTOOLS_OPTIONS_DEFAULTS, **kwargs}
+        self._devtools_options: DevtoolsWindowKwargs = {**DEVTOOLS_OPTIONS_DEFAULTS, **kwargs}
 
-        if self.devtools_options.get("no_render_devtools"): 
+        if self._devtools_options.get("no_render_devtools"): 
             return
         super().__init__(master, name=DEVTOOLS_TOP_LEVEL_NAME)
 
@@ -57,7 +57,7 @@ class DevtoolsWindow(tk.Toplevel):
         master.update_idletasks()
         
         # run runtime checks of tcl bridge
-        not self.devtools_options["skip_runtime_checks"] and TclRunTimeUtility.runtime_checks(master)
+        not self._devtools_options["skip_runtime_checks"] and TclRunTimeUtility.runtime_checks(master)
         # add styles for window size
         window_geometry = self._build_window_geometry(**self._devtools_options)
         # set logging level
@@ -115,7 +115,7 @@ class DevtoolsWindow(tk.Toplevel):
             self.withdraw()
             # hiding leaves no active window, so the next F12 goes nowhere - make the app window active
             self.master.winfo_toplevel().focus_force()
-        self.devtools_options["hide_devtools"] = not self.devtools_options["hide_devtools"]
+        self._devtools_options["hide_devtools"] = not self._devtools_options["hide_devtools"]
 
     # builds the wm_geometry string from the merged options so the window opens at the set size and position
     @staticmethod
