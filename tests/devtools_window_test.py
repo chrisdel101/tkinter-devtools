@@ -56,8 +56,8 @@ class DevtoolsWindowToggleTests(unittest.TestCase):
         self.assertTrue(window._devtools_options["hide_devtools"])
         self.assertEqual(window.winfo_children(), [])
 
-    def test_starts_shown_by_default(self):
-        window = self._build_window()
+    def test_starts_shown_when_not_hide_devtools(self):
+        window = self._build_window(hide_devtools=False)
         self.assert_shown(window)
         self.withdraw.assert_not_called()
 
@@ -67,7 +67,7 @@ class DevtoolsWindowToggleTests(unittest.TestCase):
         self.withdraw.assert_called_once()
 
     def test_toggle_hides_then_shows(self):
-        window = self._build_window()
+        window = self._build_window(hide_devtools=False)
         window.toggle_window()
         self.assert_hidden(window)
         self.withdraw.assert_called_once()

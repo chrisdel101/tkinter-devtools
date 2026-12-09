@@ -33,7 +33,7 @@ DEVTOOLS_OPTIONS_DEFAULTS: DevtoolsWindowKwargs = {
     "skip_runtime_checks": False,
     "width": 700,
     "height": 500,
-    "x_coord": 500,
+    "x_coord": 700,
     "y_coord": 0,
     "logging_level": logging.ERROR,
     "no_render_devtools": False,
@@ -47,10 +47,12 @@ class DevtoolsWindow(tk.Toplevel):
         ):
         # caller values override the defaults
         self._devtools_options: DevtoolsWindowKwargs = {**DEVTOOLS_OPTIONS_DEFAULTS, **kwargs}
-
+        ## remove devtools access
         if self._devtools_options.get("no_render_devtools"): 
             return
         super().__init__(master, name=DEVTOOLS_TOP_LEVEL_NAME)
+        # hide first so update_idletasks below never shows it
+        self._devtools_options["hide_devtools"] and self.withdraw()
 
         self.devtools_marker = IS_DEVTOOLS_SENTINEL
         # run to update page render for before tree maps
@@ -75,8 +77,7 @@ class DevtoolsWindow(tk.Toplevel):
         # bind show/hide shortcut
         master.winfo_toplevel().bind(DEVTOOLS_TOGGLE_SHORTCUT, self.toggle_window, add=True)
         self.bind(DEVTOOLS_TOGGLE_SHORTCUT, self.toggle_window)
-        # start hidden when the caller asks for it
-        self._devtools_options["hide_devtools"] and self.withdraw()
+        self.protocol("WM_DELETE_WINDOW", self._on_close_button)
 
     # builds a new store, tree and listbox so every open starts clean from the app as it is now
     @class_fn_try_except_catcher
@@ -102,7 +103,7 @@ class DevtoolsWindow(tk.Toplevel):
         # pack right window
         self.right_window.pack(side="left", fill="both", expand=True, padx=0, pady=0, ipady=0, ipadx=0)
 
-    # shortcut open maps the panes and shows the window, close destroys like app never ran
+    # opens or closes devtools without restarting the app - close destroys the panes so their app handlers come off, open rebuilds them fresh
     @class_fn_try_except_catcher
     def toggle_window(self, _=None):
         if self._devtools_options["hide_devtools"]:
@@ -116,6 +117,10 @@ class DevtoolsWindow(tk.Toplevel):
             # hiding leaves no active window, so the next F12 goes nowhere - make the app window active
             self.master.winfo_toplevel().focus_force()
         self._devtools_options["hide_devtools"] = not self._devtools_options["hide_devtools"]
+
+    # red X hides instead of destroying, so F12 can open devtools again
+    def _on_close_button(self):
+        self.toggle_window()
 
     # builds the wm_geometry string from the merged options so the window opens at the set size and position
     @staticmethod

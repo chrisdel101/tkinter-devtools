@@ -57,6 +57,12 @@ DevtoolsWindow(app)
 root.mainloop()
 ```
 
+## Toggle window
+
+Press `F12` to toggle devtools.
+
+Closing the devtools window only toggles it off. `F12` toggles it back on.
+
 ## Options
 
 `DevtoolsWindow(master, **options)` takes these optional keyword arguments.
@@ -65,12 +71,14 @@ root.mainloop()
 | --- | --- | --- | --- |
 | `devtools_title` | `str` | `'Tkinter-devtools'` | Title of the devtools window. |
 | `show_unmapped_widgets` | `bool` | `True` | Show widgets in the tree that are not on screen, i.e. not packed. |
-| `skip_runtime_checks` | `bool` | `None` | Skip the Tcl/Tk bridge checks on startup. See [Runtime Safety Checks](#runtime-safety-checks). |
+| `skip_runtime_checks` | `bool` | `False` | Skip the Tcl/Tk bridge checks on startup. See [Runtime Safety Checks](#runtime-safety-checks). |
 | `logging_level` | `int` | `logging.ERROR` | Log level for devtools messages, e.g. `logging.DEBUG`. |
 | `width` | `int` | `700` | Width of the devtools window in pixels. |
 | `height` | `int` | `500` | Height of the devtools window in pixels. |
 | `x_coord` | `int` | `700` | Distance of the window from the left of the screen in pixels. |
 | `y_coord` | `int` | `0` | Distance of the window from the top of the screen in pixels. |
+| `hide_devtools` | `bool` | `False` | Start with the devtools window toggled off. `F12` toggles it. |
+| `no_render_devtools` | `bool` | `False` | Don't create the devtools window at all. |
 
 ## Runtime Safety Checks
 
