@@ -71,8 +71,8 @@ class DevtoolsWindow(tk.Toplevel):
         # hidden start leaves the panes unbuilt - the shortcut builds them on open
         not self._devtools_options["hide_devtools"] and self._map_window_panes()
         # Deactivate tracks when focus is lost - focus out USELESS in tk
-        self.bind("<Deactivate>", self.on_focus_out)
-        self.bind("<FocusIn>", self.on_focus_in)
+        self.bind("<Deactivate>", self._on_focus_out)
+        self.bind("<FocusIn>", self._on_focus_in)
         self.wm_geometry(window_geometry)
         # bind show/hide shortcut
         master.winfo_toplevel().bind(DEVTOOLS_TOGGLE_SHORTCUT, self.toggle_window, add=True)
@@ -128,7 +128,7 @@ class DevtoolsWindow(tk.Toplevel):
         return f"{kwargs['width']}x{kwargs['height']}+{kwargs['x_coord']}+{kwargs['y_coord']}"
 
     @class_fn_try_except_catcher
-    def on_focus_out(self, _):
+    def _on_focus_out(self, _):
         if self._store.devtools_window_in_focus:
             self._store.devtools_window_in_focus = False
             if len(self._store.existing_combobox_wrappers) > 0:
@@ -141,7 +141,7 @@ class DevtoolsWindow(tk.Toplevel):
                 self._store.block_active_adding = False
         
     @class_fn_try_except_catcher
-    def on_focus_in(self, _):
+    def _on_focus_in(self, _):
         # if state if false
         if not self._store.devtools_window_in_focus:
             # if focus on window
