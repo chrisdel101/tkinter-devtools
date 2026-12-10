@@ -8,12 +8,14 @@ start:
 	python -m main
 build:
 	rm -rf build && rm -rf dist && rm -rf src/tkinter_devtools.egg-info && python -m build
-deploy-test:
+deploy-test: 
+	make build && \
 	python -m twine \
   	upload \
   	-r testpypi \
   	dist/*
 deploy:
+	make build && \
 	python -m twine \
   	upload \
   	-r pypi \

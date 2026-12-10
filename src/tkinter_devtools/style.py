@@ -23,12 +23,6 @@ class Style:
         "highlightbackground": "#FF4500",
         "highlightthickness": 2,
     }
-    devtools_window = {
-        'default_width': 700,
-        'default_height': 500,
-        'default_x_coord': 700,
-        'default_y_coord': 0
-    }
     config_listbox_manager = {
         'listbox': {
             'bg': '#F5F5F5',
